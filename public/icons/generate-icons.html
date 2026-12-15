@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de Iconos PWA - Brújula Teen</title>
+  <style>
+    body { font-family: system-ui; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    .size { margin: 1rem 0; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; }
+    .size h3 { margin: 0 0 0.5rem; }
+    canvas { border: 1px solid #ccc; max-width: 100%; }
+    button { background: #6366f1; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+    button:hover { background: #4f46e5; }
+    .download-all { background: #059669; }
+    .download-all:hover { background: #047857; }
+  </style>
+</head>
+<body>
+  <h1>🎯 Generador de Iconos PWA</h1>
+  <p>Arrastra tu <code>icon.svg</code> aquí o haz clic para seleccionarlo. Genera todos los tamaños necesarios.</p>
+  
+  <input type="file" id="fileInput" accept=".svg" style="display:none" />
+  <button onclick="document.getElementById('fileInput').click()">Seleccionar SVG</button>
+  <button class="download-all" id="downloadAll" style="display:none; margin-left:1rem;">Descargar todos (ZIP)</button>
+
+  <div id="sizes"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script>
+    const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+    const fileInput = document.getElementById('fileInput');
+    const sizesDiv = document.getElementById('sizes');
+    const downloadAllBtn = document.getElementById('downloadAll');
+    let zip = new JSZip();
+    let svgs = {};
+
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      const text = await file.text();
+      sizesDiv.innerHTML = '';
+      zip = new JSZip();
+      svgs = {};
+      
+      for (const size of sizes) {
+        await generateIcon(text, size);
+      }
+      downloadAllBtn.style.display = 'inline-block';
+    });
+
+    async function generateIcon(svgText, size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      
+      const img = new Image();
+      img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgText)));
+      
+      await new Promise(resolve => { img.onload = resolve; });
+      ctx.drawImage(img, 0, 0, size, size);
+      
+      const pngDataUrl = canvas.toDataURL('image/png');
+      const blob = await (await fetch(pngDataUrl)).blob();
+      
+      const fileName = `icon-${size}.png`;
+      zip.file(fileName, blob);
+      svgs[size] = pngDataUrl;
+      
+      // Mostrar preview
+      const div = document.createElement('div');
+      div.className = 'size';
+      div.innerHTML = `
+        <h3>${size}×${size}px</h3>
+        <canvas width="${size}" height="${size}"></canvas>
+        <br><br>
+        <a href="${pngDataUrl}" download="${fileName}" style="margin-right:1rem;">Descargar PNG</a>
+        <button onclick="copyBase64('${size}')">Copiar base64</button>
+      `;
+      const previewCanvas = div.querySelector('canvas');
+      previewCanvas.getContext('2d').drawImage(img, 0, 0, size, size);
+      sizesDiv.appendChild(div);
+    }
+
+    function copyBase64(size) {
+      navigator.clipboard.writeText(svgs[size]);
+      alert(`Base64 de ${size}px copiado`);
+    }
+
+    downloadAllBtn.addEventListener('click', async () => {
+      const content = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(content);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pwa-icons.zip';
+      a.click();
+    });
+  </script>
+</body>
+</html>

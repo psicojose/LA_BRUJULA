@@ -1,0 +1,128 @@
+{
+  "name": "Brujula Teen",
+  "short_name": "Brujula",
+  "description": "Pildoras de conocimiento para adolescentes curiosos",
+  "theme_color": "#6366f1",
+  "background_color": "#fafafa",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Pantalla principal"
+    },
+    {
+      "src": "/screenshots/card.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tarjeta de contenido"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Economía",
+      "short_name": "Economía",
+      "description": "Ver Economía",
+      "url": "/?category=economia",
+      "icons": [
+        {
+          "src": "/icons/economia.svg",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Familia y amigos",
+      "short_name": "Familia y amigos",
+      "description": "Ver Familia y amigos",
+      "url": "/?category=familia",
+      "icons": [
+        {
+          "src": "/icons/familia.svg",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Motivación",
+      "short_name": "Motivación",
+      "description": "Ver Motivación",
+      "url": "/?category=motivacion",
+      "icons": [
+        {
+          "src": "/icons/motivacion.svg",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Estudios",
+      "short_name": "Estudios",
+      "description": "Ver Estudios",
+      "url": "/?category=estudios",
+      "icons": [
+        {
+          "src": "/icons/estudios.svg",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

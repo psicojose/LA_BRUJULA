@@ -1,0 +1,122 @@
+[
+  {
+    "id": "1",
+    "title": "Cómo funciona Internet",
+    "category": "Tecnología",
+    "emoji": "🌐",
+    "image": "/images/internet.gif",
+    "text": "Internet es una red de redes. Cuando ves un vídeo, tu móvil pide trozos (paquetes) a servidores de todo el mundo y los une en milisegundos. Cada paquete viaja por rutas diferentes y se reordena al llegar.",
+    "source": "Khan Academy / Computer Science",
+    "tags": ["redes", "básico", "cotidiano"]
+  },
+  {
+    "id": "2",
+    "title": "El interés compuesto",
+    "category": "Dinero",
+    "emoji": "💰",
+    "image": "/images/interes-compuesto.gif",
+    "text": "Einstein lo llamó 'la octava maravilla del mundo'. 100€ al 7% durante 30 años = 761€. El tiempo hace el trabajo pesado: el 85% del resultado son intereses sobre intereses. Empezar temprano vale más que aportar mucho.",
+    "source": "Investopedia / Warren Buffett",
+    "tags": ["finanzas", "ahorro", "inversión"]
+  },
+  {
+    "id": "3",
+    "title": "Por qué soñamos",
+    "category": "Ciencia",
+    "emoji": "🧠",
+    "image": "/images/sueños.gif",
+    "text": "Soñar (fase REM) limpia el cerebro de toxinas, consolida memorias y procesa emociones. Dormir 8h no es pereza: es mantenimiento esencial. Los adolescentes necesitan 9-10h porque su cerebro se reestructura radicalmente.",
+    "source": "Matthew Walker - Why We Sleep",
+    "tags": ["biología", "salud", "cerebro"]
+  },
+  {
+    "id": "4",
+    "title": "La falacia del coste hundido",
+    "category": "Pensamiento",
+    "emoji": "🎯",
+    "image": "/images/coste-hundido.gif",
+    "text": "«Ya he invertido tanto que no puedo dejarlo» → ERROR. Lo invertido no vuelve. Decide solo con lo que ganarás/perderás A PARTIR DE AHORA. Aplica a estudios, relaciones, juegos, suscripciones...",
+    "source": "Rationality: From AI to Zombies",
+    "tags": ["psicología", "decisiones", "lógica"]
+  },
+  {
+    "id": "5",
+    "title": "Cómo aprende realmente el cerebro",
+    "category": "Estudio",
+    "emoji": "📚",
+    "image": "/images/aprendizaje.gif",
+    "text": "Leer y subrayar = ilusión de competencia. Lo que FUNCIONA: 1) Recuperación activa (testearse sin mirar), 2) Repaso espaciado (hoy, 3 días, 1 semana, 1 mes), 3) Intercalar temas, 4) Explicárselo a un niño (técnica Feynman).",
+    "source": "Make It Stick / Barbara Oakley",
+    "tags": ["estudio", "memoria", "técnicas"]
+  },
+  {
+    "id": "6",
+    "title": "Privacidad: tú eres el producto",
+    "category": "Digital",
+    "emoji": "🔒",
+    "image": "/images/privacidad.gif",
+    "text": "Si no pagas por el producto, TÚ eres el producto. Tus clics, pausas, likes, ubicación, contactos, micrófono... se venden a anunciantes. Herramientas: navegador Brave, DNS AdGuard, Signal, alias de email (SimpleLogin), 2FA en todo.",
+    "source": "Privacy Guides / EFF",
+    "tags": ["privacidad", "seguridad", "derechos"]
+  },
+  {
+    "id": "7",
+    "title": "El efecto testigo",
+    "category": "Social",
+    "emoji": "👥",
+    "image": "/images/testigo.gif",
+    "text": "Cuanta más gente ve una emergencia, MENOS probable es que alguien ayude. Todos piensan «otro lo hará». Rompe la parálisis: señala a alguien concreto → «TÚ, llama al 112». Tú, «ven conmigo». La responsabilidad individual activa la acción.",
+    "source": "Psicología social - Latane & Darley",
+    "tags": ["psicología", "emergencias", "grupos"]
+  },
+  {
+    "id": "8",
+    "title": "Energía nuclear: datos, no miedo",
+    "category": "Ciencia",
+    "emoji": "⚛️",
+    "image": "/images/nuclear.gif",
+    "text": "Muertes por TWh: carbón 24,6 • petróleo 18,4 • gas 2,8 • solar 0,02 • eólica 0,04 • nuclear 0,03. La nuclear es la 2ª más segura y la que MÁS CO2 evita. Residuos: 90% se recicla. El miedo mató más (evacuaciones, carbón sustituto) que la radiación.",
+    "source": "Our World in Data / IPCC",
+    "tags": ["energía", "clima", "datos"]
+  },
+  {
+    "id": "9",
+    "title": "Cómo detectar bulos (checklist 10s)",
+    "category": "Medios",
+    "emoji": "🔍",
+    "image": "/images/fake-news.gif",
+    "text": "1) ¿Fuente original? (enlace, no captura) 2) ¿Fecha? (a menudo viejos) 3) ¿Contexto? (recortado) 4) ¿Coincide título + texto? 5) ¿Sitio de fact-checking? (Maldita, Newtral, Snopes) 6) ¿Emoción fuerte? (ira/miedo = señal de alarma) 7) Busca imagen en Google/Lens.",
+    "source": "First Draft / Verificat",
+    "tags": ["medios", "pensamiento-crítico", "verificación"]
+  },
+  {
+    "id": "10",
+    "title": "Hábitos: identidad > fuerza de voluntad",
+    "category": "Vida",
+    "emoji": "🌱",
+    "image": "/images/habitos.gif",
+    "text": "\"No corro, SOY corredor\". La identidad sostiene el hábito cuando falla la motivación. Regla 2 min: haz la versión ridículamente pequeña (ponerte zapatillas, abrir libro, 1 flexión). Consistencia > intensidad. Entorno > fuerza de voluntad (fruta visible, móvil en otra habitación).",
+    "source": "Atomic Habits / James Clear",
+    "tags": ["hábitos", "productividad", "identidad"]
+  },
+  {
+    "id": "11",
+    "title": "Algoritmos: te muestran lo que RETIENE, no lo que IMPORTA",
+    "category": "Tecnología",
+    "emoji": "🤖",
+    "image": "/images/algoritmos.gif",
+    "text": "TikTok, Reels, Shorts, YouTube optimizan TIEMPO EN PANTALLA. Controversia, miedo, indignación, validación tribal = retención. Tu atención = su dinero. Curación consciente: listas suscritas, «No interesa», seguir a quien TE MEJORA, no a quien te engancha.",
+    "source": "The Social Dilemma / Tristan Harris",
+    "tags": ["algoritmos", "atención", "redes-sociales"]
+  },
+  {
+    "id": "12",
+    "title": "Negociación: gana-gana o no trato",
+    "category": "Vida",
+    "emoji": "🤝",
+    "image": "/images/negociacion.gif",
+    "text": "Pregunta mágica: «¿Qué necesitas para que esto funcione para ti?». Escucha activa (repite lo que dijo: «Entiendo que valoras X...»). Ancla primero (tú pones número inicial). BATNA = tu mejor alternativa si no hay acuerdo. Si no sabes tu BATNA, ya has perdido.",
+    "source": "Getting to Yes / Harvard Negotiation Project",
+    "tags": ["negociación", "comunicación", "habilidades"]
+  }
+]

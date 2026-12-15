@@ -1,0 +1,30 @@
+[
+  {
+    "id": "economia",
+    "name": "Economía",
+    "icon": "economia.svg",
+    "color": "#059669",
+    "order": 1
+  },
+  {
+    "id": "familia",
+    "name": "Familia y amigos",
+    "icon": "familia.svg",
+    "color": "#dc2626",
+    "order": 2
+  },
+  {
+    "id": "motivacion",
+    "name": "Motivación",
+    "icon": "motivacion.svg",
+    "color": "#ea580c",
+    "order": 3
+  },
+  {
+    "id": "estudios",
+    "name": "Estudios",
+    "icon": "estudios.svg",
+    "color": "#2563eb",
+    "order": 4
+  }
+]

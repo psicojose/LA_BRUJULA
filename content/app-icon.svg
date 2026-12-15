@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Fondo degradado -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="256" fill="url(#bg)"/>
+  
+  <!-- Brújula central -->
+  <g transform="translate(256, 256)">
+    <!-- Círculo exterior -->
+    <circle r="180" stroke="rgba(255,255,255,0.3)" stroke-width="4" fill="none"/>
+    
+    <!-- Marcadores cardinales -->
+    <g stroke="white" stroke-width="3" fill="white" font-size="28" font-weight="bold" text-anchor="middle" dominant-baseline="middle">
+      <text x="0" y="-150">N</text>
+      <text x="0" y="150">S</text>
+      <text x="150" y="0">E</text>
+      <text x="-150" y="0">O</text>
+    </g>
+    
+    <!-- Aguja norte (roja) -->
+    <path d="M0 -140 L0 0" stroke="#ef4444" stroke-width="6" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/>
+    </path>
+    
+    <!-- Aguja sur (blanca) -->
+    <path d="M0 0 L0 140" stroke="white" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/>
+    </path>
+    
+    <!-- Centro -->
+    <circle r="12" fill="white"/>
+    <circle r="6" fill="#ef4444"/>
+  </g>
+  
+  <!-- Chispas decorativas -->
+  <g fill="white" opacity="0.8">
+    <circle cx="100" cy="100" r="4"><animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="412" cy="120" r="3"><animate attributeName="opacity" values="0.6;0;0.6" dur="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="80" cy="400" r="3"><animate attributeName="opacity" values="0.7;0;0.7" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="432" cy="380" r="4"><animate attributeName="opacity" values="0.5;0;0.5" dur="3s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>
