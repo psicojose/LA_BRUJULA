@@ -8,15 +8,18 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export default defineConfig({
+  base: '/',
+  root: __dirname,
+  publicDir: resolve(__dirname, 'public'),
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'robots.txt', 'icons/*'],
       manifest: {
-        name: 'Brújula Teen',
-        short_name: 'Brújula',
-        description: 'Píldoras de conocimiento para adolescentes',
+        name: 'Brujula Teen',
+        short_name: 'Brujula',
+        description: 'Pildoras de conocimiento para adolescentes',
         theme_color: '#6366f1',
         background_color: '#fafafa',
         display: 'standalone',
@@ -71,9 +74,13 @@ export default defineConfig({
   ],
   resolve: { alias: { '@': resolve(__dirname, './src') } },
   build: {
-    outDir: 'dist',
-    sourcemap: true,
+    outDir: resolve(__dirname, 'dist'),
+    sourcemap: false,
+    emptyOutDir: true,
     rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html')
+      },
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'lucide-react'],
