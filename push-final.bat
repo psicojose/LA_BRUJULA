@@ -5,6 +5,6 @@ set URL=https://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@github.com/psicojose/LA
 
 cd /d %REPO%
 %GIT% add -A
-%GIT% commit -m "Fix TS errors"
+%GIT% commit -m "fix"
 %GIT% push %URL% main
 pause

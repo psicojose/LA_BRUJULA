@@ -4,7 +4,13 @@ import {
   Search, BookOpen, Star 
 } from 'lucide-react';
 
-const ICON_COMPONENTS: Record<string, React.FC<{ size?: string | number; color?: string }>> = {
+const ICON_COMPONENTS: Record<string, React.ForwardRefExoticComponent<
+  Omit<React.SVGProps<SVGSVGElement>, 'ref'> & {
+    size?: string | number;
+    color?: string;
+    strokeWidth?: string | number;
+  } & React.RefAttributes<SVGSVGElement>
+>> = {
   TrendingUp,
   Users,
   Lightbulb,

@@ -39,7 +39,13 @@ const SECTIONS = [
   { id: 'dudas', name: 'Dudas', icon: 'HelpCircle', color: '#c084fc' },
 ] as const;
 
-const SECTION_ICONS: Record<string, React.FC<{ size?: string | number; color?: string }>> = {
+const SECTION_ICONS: Record<string, React.ForwardRefExoticComponent<
+  Omit<React.SVGProps<SVGSVGElement>, 'ref'> & {
+    size?: string | number;
+    color?: string;
+    strokeWidth?: string | number;
+  } & React.RefAttributes<SVGSVGElement>
+>> = {
   TrendingUp,
   Users,
   Lightbulb,
