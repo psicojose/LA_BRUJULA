@@ -162,7 +162,7 @@ function App() {
           <SectionGrid 
             sections={SECTIONS.filter(s => s.id !== 'dudas')}
             onSelect={sectionId => {
-              setSelectedSection(sectionId);
+              setSelectedSection(sectionId as SectionId);
               setCurrentView(sectionId === 'dudas' ? 'dudas' : 'feed');
             }}
           />
