@@ -10,7 +10,7 @@ const __dirname = dirname(__filename);
 export default defineConfig({
   base: '/',
   root: __dirname,
-  publicDir: resolve(__dirname, 'public'),
+  publicDir: 'public',
   plugins: [
     react(),
     VitePWA({
@@ -72,14 +72,14 @@ export default defineConfig({
       devOptions: { enabled: true, type: 'module' }
     })
   ],
-  resolve: { alias: { '@': resolve(__dirname, './src') } },
+  resolve: { alias: { '@': './src' } },
   build: {
-    outDir: resolve(__dirname, 'dist'),
+    outDir: 'dist',
     sourcemap: false,
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html')
+        main: 'index.html'
       },
       output: {
         manualChunks: {

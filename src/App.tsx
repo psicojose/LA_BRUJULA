@@ -1,188 +1,234 @@
-import { useEffect, useState, useCallback } from 'react';
-import { Compass, Sparkles, Shuffle, RefreshCw, Info, Heart, ChevronLeft, ChevronRight, Home, BookOpen, Heart as HeartIcon, TrendingUp, Search, X } from 'lucide-react';
-import { CategoryTabs } from './components/CategoryTabs';
-import { CardDeck } from './components/CardDeck';
-import { InstallPrompt } from './components/InstallPrompt';
-import { UpdateBanner } from './components/UpdateBanner';
-import { usePWA } from './hooks/usePWA';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { 
+  Heart, MessageSquare, Send, Bookmark, Menu, 
+  ChevronDown, ChevronUp, MoreHorizontal, 
+  Search, Home, BookOpen, HelpCircle, 
+  MessageCircle, Star, TrendingUp, Users, 
+  Brain, Lightbulb, Compass, Settings,
+  Plus, X, Eye, EyeOff
+} from 'lucide-react';
 import { useContent } from './hooks/useContent';
-import type { CardData, Category } from './types';
+import { SectionIcon } from './components/SectionIcon';
+import { FeedCard } from './components/FeedCard';
+import { SectionGrid } from './components/SectionGrid';
+import { FeedView } from './components/FeedView';
+import { DudasView } from './components/DudasView';
+import { BottomNav } from './components/BottomNav';
+import { Header } from './components/Header';
+import { LoadingScreen } from './components/LoadingScreen';
+import { ErrorScreen } from './components/ErrorScreen';
+import { CommentModal } from './components/CommentModal';
+import './styles/theme.css';
+import './index.css';
+
+type View = 'home' | 'feed' | 'dudas';
+type SectionId = 'economia' | 'familia' | 'motivacion' | 'estudios' | 'dudas';
+
+interface Section {
+  id: SectionId;
+  name: string;
+  icon: string;
+  color: string;
+}
+
+const SECTIONS: Section[] = [
+  { id: 'economia', name: 'Economía', icon: 'TrendingUp', color: '#00d4aa' },
+  { id: 'familia', name: 'Familia', icon: 'Users', color: '#ff6b6b' },
+  { id: 'motivacion', name: 'Motivación', icon: 'Lightbulb', color: '#ffd93d' },
+  { id: 'estudios', name: 'Estudios', icon: 'Brain', color: '#6bcbff' },
+  { id: 'dudas', name: 'Dudas', icon: 'HelpCircle', color: '#c084fc' },
+];
+
+const SECTION_ICONS: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
+  TrendingUp,
+  Users,
+  Lightbulb,
+  Brain,
+  HelpCircle,
+};
 
 function App() {
-  const { categories, cards, loading, error, refresh } = useContent();
-  const { canInstall, install, isInstalled } = usePWA();
-  const [showInfo, setShowInfo] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const { cards, loading, error } = useContent();
+  const [currentView, setCurrentView] = useState<View>('home');
+  const [selectedSection, setSelectedSection] = useState<SectionId | null>(null);
+  const [showComments, setShowComments] = useState<string | null>(null);
+  const [commentText, setCommentText] = useState('');
+  const [likedCards, setLikedCards] = useState<Set<string>>(new Set());
+  const [comments, setComments] = useState<Record<string, Comment[]>>({});
+  const [dudas, setDudas] = useState<Duda[]>([]);
+  const [newDuda, setNewDuda] = useState('');
+  const [showNewDuda, setShowNewDuda] = useState(false);
 
-  const filteredCards = selectedCategory
-    ? cards.filter(c => c.categoryId === selectedCategory)
-    : cards;
-
-  const nextCard = useCallback(() => setCurrentIndex(i => (i + 1) % filteredCards.length), [filteredCards.length]);
-  const prevCard = useCallback(() => setCurrentIndex(i => (i - 1 + filteredCards.length) % filteredCards.length), [filteredCards.length]);
-  const randomCard = useCallback(() => setCurrentIndex(Math.floor(Math.random() * filteredCards.length)), [filteredCards.length]);
+  // Load persisted data
+  useEffect(() => {
+    try {
+      const storedLikes = localStorage.getItem('brujula_likes');
+      const storedComments = localStorage.getItem('brujula_comments');
+      const storedDudas = localStorage.getItem('brujula_dudas');
+      
+      if (storedLikes) setLikedCards(new Set(JSON.parse(storedLikes)));
+      if (storedComments) setComments(JSON.parse(storedComments));
+      if (storedDudas) setDudas(JSON.parse(storedDudas));
+    } catch (e) {
+      console.warn('Failed to load persisted data', e);
+    }
+  }, []);
 
   useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      switch (e.key) {
-        case 'ArrowRight': case ' ': nextCard(); break;
-        case 'ArrowLeft': prevCard(); break;
-        case 'r': case 'R': randomCard(); break;
-        case 'i': case 'I': setShowInfo(!showInfo); break;
-        case 'Escape': setSelectedCategory(null); break;
-      }
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [nextCard, prevCard, randomCard, showInfo]);
+    localStorage.setItem('brujula_likes', JSON.stringify([...likedCards]));
+  }, [likedCards]);
 
-  // Reset index when category changes
-  useEffect(() => { setCurrentIndex(0); }, [selectedCategory]);
+  useEffect(() => {
+    localStorage.setItem('brujula_comments', JSON.stringify(comments));
+  }, [comments]);
+
+  useEffect(() => {
+    localStorage.setItem('brujula_dudas', JSON.stringify(dudas));
+  }, [dudas]);
+
+  const toggleLike = useCallback((cardId: string) => {
+    setLikedCards(prev => {
+      const next = new Set(prev);
+      if (next.has(cardId)) {
+        next.delete(cardId);
+      } else {
+        next.add(cardId);
+      }
+      return next;
+    });
+  }, [likedCards]);
+
+  const addComment = useCallback((cardId: string, text: string) => {
+    if (!text.trim()) return;
+    const newComment: Comment = {
+      id: `c_${Date.now()}`,
+      cardId,
+      text: text.trim(),
+      timestamp: Date.now(),
+      author: 'Tú',
+    };
+    setComments(prev => ({
+      ...prev,
+      [cardId]: [...(prev[cardId] || []), newComment],
+    }));
+    setCommentText('');
+    setShowComments(null);
+  }, []);
+
+  const addDuda = useCallback((text: string) => {
+    if (!text.trim()) return;
+    const newDuda: Duda = {
+      id: `d_${Date.now()}`,
+      question: text.trim(),
+      answer: null,
+      timestamp: Date.now(),
+    };
+    setDudas(prev => [newDuda, ...prev]);
+    setNewDuda('');
+    setShowNewDuda(false);
+  }, []);
+
+  const answerDuda = useCallback((dudaId: string, answer: string) => {
+    setDudas(prev => prev.map(d => 
+      d.id === dudaId ? { ...d, answer: answer.trim() } : d
+    ));
+  }, []);
+
+  const filteredCards = selectedSection 
+    ? cards.filter(c => c.categoryId === selectedSection)
+    : cards;
+
+  const section = selectedSection ? SECTIONS.find(s => s.id === selectedSection) : null;
 
   if (loading) return <LoadingScreen />;
-  if (error) return <ErrorScreen error={error} onRetry={refresh} />;
-
-  const currentCard = filteredCards[currentIndex];
+  if (error) return <ErrorScreen error={error} />;
 
   return (
-    <div className="app">
-      <header className="header">
-        <div className="header-left">
-          <Compass className="logo" aria-hidden="true" />
-          <h1>Brújula Teen</h1>
-        </div>
-        <div className="header-right">
-          <button className="icon-btn" onClick={() => setShowInfo(!showInfo)} aria-label="Ayuda">
-            <Info size={20} />
-          </button>
-          {canInstall && <InstallPrompt onInstall={install} />}
-        </div>
-      </header>
+    <div className="app" style={{ '--accent': section?.color || '#ff2d55' }}>
+      <Header 
+        title={section?.name || 'Brújula Teen'}
+        showBack={currentView !== 'home'}
+        onBack={() => {
+          setCurrentView('home');
+          setSelectedSection(null);
+        }}
+        sectionColor={section?.color}
+      />
 
-      <UpdateBanner />
+      <main className="main" style={{ '--accent': section?.color || '#ff2d55' }}>
+        {currentView === 'home' && (
+          <SectionGrid 
+            sections={SECTIONS.filter(s => s.id !== 'dudas')}
+            onSelect={sectionId => {
+              setSelectedSection(sectionId);
+              setCurrentView(sectionId === 'dudas' ? 'dudas' : 'feed');
+            }}
+          />
+        )}
 
-      <main className="main" role="main">
-        <CategoryTabs
-          categories={categories}
-          selected={selectedCategory}
-          onSelect={setSelectedCategory}
-        />
+        {currentView === 'feed' && section && (
+          <FeedView
+            section={section}
+            cards={filteredCards}
+            likedCards={likedCards}
+            comments={comments}
+            onLike={toggleLike}
+            onComment={(cardId) => setShowComments(cardId)}
+            showComments={showComments}
+            commentText={commentText}
+            setCommentText={setCommentText}
+            onAddComment={addComment}
+          />
+        )}
 
-        {filteredCards.length === 0 ? (
-          <EmptyState category={categories.find(c => c.id === selectedCategory)} onClear={() => setSelectedCategory(null)} />
-        ) : (
-          <>
-            <CardDeck
-              cards={filteredCards}
-              categories={categories}
-              currentIndex={currentIndex}
-              onNext={nextCard}
-              onPrev={prevCard}
-            />
-
-            <nav className="controls" aria-label="Navegación">
-              <button className="control-btn" onClick={prevCard} aria-label="Anterior">
-                <ChevronLeft size={24} />
-              </button>
-              <button className="control-btn primary" onClick={nextCard} aria-label="Siguiente">
-                <Sparkles size={24} />
-              </button>
-              <button className="control-btn" onClick={randomCard} aria-label="Aleatoria">
-                <Shuffle size={24} />
-              </button>
-            </nav>
-
-            <div className="progress" aria-label={`Tarjeta ${currentIndex + 1} de ${filteredCards.length}`}>
-              {filteredCards.map((_, i) => (
-                <button
-                  key={i}
-                  className={`dot ${i === currentIndex ? 'active' : ''}`}
-                  onClick={() => setCurrentIndex(i)}
-                  aria-label={`Tarjeta ${i + 1}`}
-                  aria-current={i === currentIndex ? 'true' : 'false'}
-                />
-              ))}
-            </div>
-          </>
+        {currentView === 'dudas' && (
+          <DudasView
+            dudas={dudas}
+            onAddDuda={addDuda}
+            onAnswerDuda={answerDuda}
+            newDuda={newDuda}
+            setNewDuda={setNewDuda}
+            showNewDuda={showNewDuda}
+            setShowNewDuda={setShowNewDuda}
+          />
         )}
       </main>
 
-      <footer className="footer">
-        <p>Hecho con <Heart className="inline" aria-hidden="true" /> para mentes curiosas</p>
-        <p className="version">v1.0 • {filteredCards.length} tarjetas • {categories.length} categorías</p>
-      </footer>
+      <BottomNav 
+        currentView={currentView}
+        onNavigate={setCurrentView}
+        selectedSection={selectedSection}
+        onSelectSection={setSelectedSection}
+      />
 
-      {showInfo && (
-        <InfoModal onClose={() => setShowInfo(false)} />
+      {showComments && (
+        <CommentModal
+          cardId={showComments}
+          comments={comments[showComments] || []}
+          commentText={commentText}
+          setCommentText={setCommentText}
+          onAddComment={addComment}
+          onClose={() => setShowComments(null)}
+        />
       )}
     </div>
   );
 }
 
-function LoadingScreen() {
-  return (
-    <div className="loading-screen">
-      <Compass className="logo-spin" size={48} aria-hidden="true" />
-      <p>Cargando brújula...</p>
-    </div>
-  );
+// Types
+interface Comment {
+  id: string;
+  cardId: string;
+  text: string;
+  timestamp: number;
+  author: string;
 }
 
-function ErrorScreen({ error, onRetry }: { error: string; onRetry: () => void }) {
-  return (
-    <div className="error-screen">
-      <AlertCircle size={48} color="#ef4444" aria-hidden="true" />
-      <h2>No se pudo cargar el contenido</h2>
-      <p>{error}</p>
-      <button className="btn-primary" onClick={onRetry}>
-        <RefreshCw size={18} className="inline" aria-hidden="true" />
-        Reintentar
-      </button>
-    </div>
-  );
-}
-
-function EmptyState({ category, onClear }: { category?: Category; onClear: () => void }) {
-  return (
-    <div className="empty-state">
-      <BookOpen size={48} color="var(--text-muted)" aria-hidden="true" />
-      <h3>Sin tarjetas en {category?.name || 'esta categoría'}</h3>
-      <p>Añade tarjetas en <code>content/cards/</code> y ejecuta <code>npm run content:build</code></p>
-      <button className="btn-secondary" onClick={onClear}>Volver a todas</button>
-    </div>
-  );
-}
-
-function InfoModal({ onClose }: { onClose: () => void }) {
-  return (
-    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="info-title">
-      <div className="modal" onClick={e => e.stopPropagation()}>
-        <h2 id="info-title">¿Cómo funciona?</h2>
-        <ul>
-          <li><kbd>→</kbd> / <kbd>Espacio</kbd> = Siguiente</li>
-          <li><kbd>←</kbd> = Anterior</li>
-          <li><kbd>R</kbd> = Aleatoria</li>
-          <li><kbd>Esc</kbd> = Quitar filtro categoría</li>
-          <li><kbd>I</kbd> = Cerrar ayuda</li>
-        </ul>
-        <p>Desliza ← → en móvil. Toca pestañas arriba para filtrar por categoría.</p>
-        <button className="btn-primary" onClick={onClose}>Entendido</button>
-      </div>
-    </div>
-  );
-}
-
-// Icono auxiliar para error
-function AlertCircle({ size = 24, color = 'currentColor', ...props }: React.SVGProps<SVGSVGElement> & { size?: number; color?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <circle cx="12" cy="12" r="10" />
-      <line x1="12" y1="8" x2="12" y2="12" />
-      <line x1="12" y1="16" x2="12.01" y2="16" />
-    </svg>
-  );
+interface Duda {
+  id: string;
+  question: string;
+  answer: string | null;
+  timestamp: number;
 }
 
 export default App;
