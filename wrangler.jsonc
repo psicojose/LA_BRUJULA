@@ -8,15 +8,6 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "none",
-    "html_handling": "auto-trailing-slash",
-    "cache_control": {
-      "browser_ttl": 31536000,
-      "edge_ttl": 31536000,
-      "bypass_cache_on_cookie": false
-    },
-    "binding": "ASSETS"
-  },
-  "routes": [
-    { "pattern": "la-brujula.especialistajose96.workers.dev/*", "zone_name": "especialistajose96.workers.dev" }
-  ]
+    "html_handling": "auto-trailing-slash"
+  }
 }
