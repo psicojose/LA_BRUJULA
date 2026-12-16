@@ -9,7 +9,7 @@ interface HeaderProps {
 
 export function Header({ title, showBack, onBack, sectionColor }: HeaderProps) {
   return (
-    <header className="header" style={{ '--accent': sectionColor || '#ff2d55' }}>
+    <header className="header" style={{ '--accent': sectionColor || '#ff2d55' } as React.CSSProperties}>
       <div className="header-left">
         {showBack && onBack ? (
           <button 
@@ -20,7 +20,7 @@ export function Header({ title, showBack, onBack, sectionColor }: HeaderProps) {
             <ChevronLeft size={24} />
           </button>
         ) : (
-          <div className="logo-icon" style={{ background: `linear-gradient(135deg, ${sectionColor || '#ff2d55'}, #c084fc)` }}>
+          <div className="logo-icon" style={{ background: 'linear-gradient(135deg, ' + (sectionColor || '#ff2d55') + ', #c084fc)' } as React.CSSProperties}>
             <span className="logo-text">B</span>
           </div>
         )}

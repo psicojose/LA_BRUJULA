@@ -31,15 +31,15 @@ interface Section {
   color: string;
 }
 
-const SECTIONS: Section[] = [
+const SECTIONS = [
   { id: 'economia', name: 'Economía', icon: 'TrendingUp', color: '#00d4aa' },
   { id: 'familia', name: 'Familia', icon: 'Users', color: '#ff6b6b' },
   { id: 'motivacion', name: 'Motivación', icon: 'Lightbulb', color: '#ffd93d' },
   { id: 'estudios', name: 'Estudios', icon: 'Brain', color: '#6bcbff' },
   { id: 'dudas', name: 'Dudas', icon: 'HelpCircle', color: '#c084fc' },
-];
+] as const;
 
-const SECTION_ICONS: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
+const SECTION_ICONS: Record<string, React.FC<{ size?: number; color?: string }>> = {
   TrendingUp,
   Users,
   Lightbulb,
@@ -96,11 +96,11 @@ function App() {
       }
       return next;
     });
-  }, [likedCards]);
+  }, []);
 
   const addComment = useCallback((cardId: string, text: string) => {
     if (!text.trim()) return;
-    const newComment: Comment = {
+    const newComment = {
       id: `c_${Date.now()}`,
       cardId,
       text: text.trim(),
@@ -117,7 +117,7 @@ function App() {
 
   const addDuda = useCallback((text: string) => {
     if (!text.trim()) return;
-    const newDuda: Duda = {
+    const newDuda = {
       id: `d_${Date.now()}`,
       question: text.trim(),
       answer: null,
@@ -141,10 +141,12 @@ function App() {
   const section = selectedSection ? SECTIONS.find(s => s.id === selectedSection) : null;
 
   if (loading) return <LoadingScreen />;
-  if (error) return <ErrorScreen error={error} />;
+  if (error) return <ErrorScreen error={error} onRetry={() => window.location.reload()} />;
+
+  const sectionColor = section?.color || '#ff2d55';
 
   return (
-    <div className="app" style={{ '--accent': section?.color || '#ff2d55' }}>
+    <div className="app" style={{ '--accent': sectionColor } as React.CSSProperties}>
       <Header 
         title={section?.name || 'Brújula Teen'}
         showBack={currentView !== 'home'}
@@ -155,7 +157,7 @@ function App() {
         sectionColor={section?.color}
       />
 
-      <main className="main" style={{ '--accent': section?.color || '#ff2d55' }}>
+      <main className="main" style={{ '--accent': sectionColor } as React.CSSProperties}>
         {currentView === 'home' && (
           <SectionGrid 
             sections={SECTIONS.filter(s => s.id !== 'dudas')}
@@ -198,7 +200,7 @@ function App() {
         currentView={currentView}
         onNavigate={setCurrentView}
         selectedSection={selectedSection}
-        onSelectSection={setSelectedSection}
+        onSelectSection={(id) => setSelectedSection(id as SectionId | null)}
       />
 
       {showComments && (
@@ -215,7 +217,6 @@ function App() {
   );
 }
 
-// Types
 interface Comment {
   id: string;
   cardId: string;

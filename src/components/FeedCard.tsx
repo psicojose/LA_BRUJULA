@@ -3,6 +3,7 @@ import {
   Heart, MessageSquare, Send, Bookmark, MoreHorizontal,
   ChevronDown, ChevronUp, Clock, Tag, ExternalLink
 } from 'lucide-react';
+import { formatTime } from '../utils/format';
 
 interface CardData {
   id: string;
@@ -36,9 +37,6 @@ interface FeedCardProps {
   onAddComment?: (cardId: string, text: string) => void;
 }
 
-const MAX_VISIBLE_LINES = 3;
-const MAX_VISIBLE_CHARS = 180;
-
 function formatTime(timestamp: number): string {
   const date = new Date(timestamp);
   const now = new Date();
@@ -48,9 +46,9 @@ function formatTime(timestamp: number): string {
   const days = Math.floor(diff / 86400000);
   
   if (minutes < 1) return 'ahora';
-  if (minutes < 60) return `${minutes}m`;
-  if (hours < 24) return `${hours}h`;
-  if (days < 7) return `${days}d`;
+  if (minutes < 60) return minutes + 'm';
+  if (hours < 24) return hours + 'h';
+  if (days < 7) return days + 'd';
   return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
 }
 
@@ -113,14 +111,14 @@ export function FeedCard({
   const commentCount = comments.length;
 
   return (
-    <article className="feed-card" style={{ '--accent': sectionColor }}>
+    <article className="feed-card" style={{ '--accent': sectionColor } as React.CSSProperties}>
       <div className="card-header">
         <span 
           className="category-badge" 
           style={{ 
-            background: `linear-gradient(135deg, ${categoryColor}, ${categoryColor}dd)`,
+            background: 'linear-gradient(135deg, ' + categoryColor + ', ' + categoryColor + 'dd)',
             borderColor: categoryColor,
-          }}
+          } as React.CSSProperties}
         >
           {categoryLabel}
         </span>
@@ -130,7 +128,7 @@ export function FeedCard({
       {card.image && (
         <div className="card-image-wrapper">
           <img 
-            src={`/images/${card.image}`} 
+            src={'/images/' + card.image} 
             alt=""
             className="card-image"
             loading="lazy"
@@ -139,7 +137,7 @@ export function FeedCard({
         </div>
       )}
 
-      <div className="card-content" style={{ '--accent': sectionColor }}>
+      <div className="card-content" style={{ '--accent': sectionColor } as React.CSSProperties}>
         <h3 className="card-title">{card.title}</h3>
         
         <p 
@@ -190,7 +188,7 @@ export function FeedCard({
 
       <div className="card-actions">
         <button 
-          className={`action-btn like-btn ${isLiked ? 'liked' : ''}`}
+          className={'action-btn like-btn ' + (isLiked ? 'liked' : '')}
           onClick={() => onLike(card.id)}
           aria-label={isLiked ? 'Quitar like' : 'Dar like'}
           aria-pressed={isLiked}
@@ -208,7 +206,7 @@ export function FeedCard({
         <button 
           className="action-btn comment-btn"
           onClick={() => window.dispatchEvent(new CustomEvent('open-comments', { detail: { cardId: 'card-' + card.id } }))}
-          aria-label={`Comentarios (${commentCount})`}
+          aria-label={'Comentarios (' + commentCount + ')'}
         >
           <MessageSquare size={22} />
           <span className="action-count">{commentCount}</span>
@@ -224,7 +222,7 @@ export function FeedCard({
       </div>
 
       {comments.length > 0 && (
-        <div className="comments-preview" style={{ '--accent': sectionColor }}>
+        <div className="comments-preview" style={{ '--accent': sectionColor } as React.CSSProperties}>
           <div className="preview-comments">
             {comments.slice(0, 2).map((comment) => (
               <div key={comment.id} className="preview-comment">

@@ -1,16 +1,19 @@
-import { Home, BookOpen, HelpCircle, Search, Menu } from 'lucide-react';
+import { Home, BookOpen, HelpCircle } from 'lucide-react';
+
+type View = 'home' | 'feed' | 'dudas';
+type SectionId = 'economia' | 'familia' | 'motivacion' | 'estudios' | 'dudas';
 
 interface BottomNavProps {
-  currentView: 'home' | 'feed' | 'dudas';
-  onNavigate: (view: 'home' | 'feed' | 'dudas') => void;
+  currentView: View;
+  onNavigate: (view: View) => void;
   selectedSection?: string | null;
   onSelectSection?: (sectionId: string | null) => void;
 }
 
 const NAV_ITEMS = [
-  { id: 'home' as const, icon: Home, label: 'Inicio' },
-  { id: 'feed' as const, icon: BookOpen, label: 'Feed' },
-  { id: 'dudas' as const, icon: HelpCircle, label: 'Dudas' },
+  { id: 'home' as View, icon: Home, label: 'Inicio' },
+  { id: 'feed' as View, icon: BookOpen, label: 'Feed' },
+  { id: 'dudas' as View, icon: HelpCircle, label: 'Dudas' },
 ];
 
 export function BottomNav({ currentView, onNavigate }: BottomNavProps) {
@@ -21,7 +24,7 @@ export function BottomNav({ currentView, onNavigate }: BottomNavProps) {
         return (
           <button
             key={item.id}
-            className={`nav-item ${isActive ? 'active' : ''}`}
+            className={'nav-item ' + (isActive ? 'active' : '')}
             onClick={() => onNavigate(item.id)}
             aria-label={item.label}
             aria-current={isActive ? 'page' : undefined}

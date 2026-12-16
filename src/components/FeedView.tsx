@@ -28,19 +28,7 @@ interface FeedViewProps {
     icon: string;
     color: string;
   };
-  cards: Array<{
-    id: string;
-    categoryId: string;
-    title: string;
-    text: string;
-    source?: string;
-    image?: string;
-    thumb?: string;
-    width?: number;
-    height?: number;
-    order?: number;
-    createdAt?: string;
-  }>;
+  cards: CardData[];
   likedCards: Set<string>;
   comments: Record<string, Array<{ id: string; text: string; timestamp: number; author: string }>>;
   onLike: (cardId: string) => void;
@@ -49,6 +37,20 @@ interface FeedViewProps {
   commentText?: string;
   setCommentText?: (text: string) => void;
   onAddComment?: (cardId: string, text: string) => void;
+}
+
+interface CardData {
+  id: string;
+  categoryId: string;
+  title: string;
+  text: string;
+  source?: string;
+  image?: string;
+  thumb?: string;
+  width?: number;
+  height?: number;
+  order?: number;
+  createdAt?: string;
 }
 
 export function FeedView({
@@ -85,7 +87,7 @@ export function FeedView({
         <div className="feed-header-content">
           <span 
             className="section-badge"
-            style={{ background: `linear-gradient(135deg, ${section.color}, ${section.color}dd)` }}
+            style={{ background: 'linear-gradient(135deg, ' + section.color + ', ' + section.color + 'dd)' } as React.CSSProperties}
           >
             {section.name}
           </span>
@@ -93,14 +95,14 @@ export function FeedView({
         </div>
       </div>
 
-      <div className="feed-list" role="feed" aria-label={`Tarjetas de ${section.name}`}>
+      <div className="feed-list" role="feed" aria-label={'Tarjetas de ' + section.name}>
         {cards.map((card, index) => (
           <FeedCard
             key={card.id}
             card={card}
             sectionColor={section.color}
-            isLiked={false} // TODO: conectar con likedCards
-            comments={[]} // TODO: conectar con comments
+            isLiked={false}
+            comments={[]}
             onLike={() => {}}
             onComment={() => {}}
             showComments={null}

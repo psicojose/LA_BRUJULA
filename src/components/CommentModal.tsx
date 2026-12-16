@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Send, X, Heart, MessageSquare } from 'lucide-react';
+import { formatTime } from '../utils/format';
 
 interface Comment {
   id: string;
@@ -15,21 +16,6 @@ interface CommentModalProps {
   setCommentText: (text: string) => void;
   onAddComment: (cardId: string, text: string) => void;
   onClose: () => void;
-}
-
-function formatTime(timestamp: number): string {
-  const date = new Date(timestamp);
-  const now = new Date();
-  const diff = now.getTime() - date.getTime();
-  const minutes = Math.floor(diff / 60000);
-  const hours = Math.floor(diff / 3600000);
-  const days = Math.floor(diff / 86400000);
-  
-  if (minutes < 1) return 'ahora';
-  if (minutes < 60) return minutes + 'm';
-  if (hours < 24) return hours + 'h';
-  if (days < 7) return days + 'd';
-  return new Date(timestamp).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
 }
 
 export function CommentModal({

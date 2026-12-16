@@ -1,7 +1,10 @@
 import { forwardRef } from 'react';
-import { TrendingUp, Users, Lightbulb, Brain, HelpCircle, Search, BookOpen, Star, TrendingUp as TrendingUpIcon, Users as UsersIcon, Lightbulb as LightbulbIcon, Brain as BrainIcon, HelpCircle as HelpCircleIcon } from 'lucide-react';
+import { 
+  TrendingUp, Users, Lightbulb, Brain, HelpCircle, 
+  Search, BookOpen, Star 
+} from 'lucide-react';
 
-const ICON_COMPONENTS: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
+const ICON_COMPONENTS: Record<string, React.FC<{ size?: number; color?: string }>> = {
   TrendingUp,
   Users,
   Lightbulb,
@@ -19,10 +22,11 @@ interface SectionIconProps {
   className?: string;
   onClick?: () => void;
   'aria-label'?: string;
+  children?: React.ReactNode;
 }
 
 export const SectionIcon = forwardRef<HTMLButtonElement, SectionIconProps>(
-  ({ name, color, size = 56, className = '', onClick, 'aria-label': ariaLabel }, ref) => {
+  ({ name, color, size = 56, className = '', onClick, 'aria-label': ariaLabel, children }, ref) => {
     const IconComponent = ICON_COMPONENTS[name] || HelpCircle;
     
     return (
@@ -40,6 +44,7 @@ export const SectionIcon = forwardRef<HTMLButtonElement, SectionIconProps>(
         <span className="icon-wrapper">
           <IconComponent size={size * 0.5} color={color} />
         </span>
+        {children && <span className="section-icon-label">{children}</span>}
       </button>
     );
   }
