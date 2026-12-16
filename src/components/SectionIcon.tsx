@@ -4,7 +4,7 @@ import {
   Search, BookOpen, Star 
 } from 'lucide-react';
 
-const ICON_COMPONENTS: Record<string, React.FC<{ size?: number; color?: string }>> = {
+const ICON_COMPONENTS: Record<string, React.FC<{ size?: string | number; color?: string }>> = {
   TrendingUp,
   Users,
   Lightbulb,

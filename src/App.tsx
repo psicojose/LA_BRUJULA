@@ -39,7 +39,7 @@ const SECTIONS = [
   { id: 'dudas', name: 'Dudas', icon: 'HelpCircle', color: '#c084fc' },
 ] as const;
 
-const SECTION_ICONS: Record<string, React.FC<{ size?: number; color?: string }>> = {
+const SECTION_ICONS: Record<string, React.FC<{ size?: string | number; color?: string }>> = {
   TrendingUp,
   Users,
   Lightbulb,
