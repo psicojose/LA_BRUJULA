@@ -148,6 +148,11 @@ async function buildContent() {
   await writeFile(join(SRC_DIR, 'content.json'), JSON.stringify(manifest, null, 2));
   console.log(`  src/content.json generado (${cards.length} tarjetas)`);
 
+  // Copiar a public/ para que Vite lo copie a dist/ y el Worker lo sirva
+  await ensureDir(PUBLIC_DIR);
+  await writeFile(join(PUBLIC_DIR, 'content.json'), JSON.stringify(manifest, null, 2));
+  console.log(`  public/content.json generado (${cards.length} tarjetas)`);
+
   const appIconPath = join(CONTENT_DIR, 'app-icon.svg');
   const iconsDir = join(PUBLIC_DIR, 'icons');
   await ensureDir(iconsDir);
