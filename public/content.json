@@ -1,34 +1,41 @@
 {
-  "version": 1797419934288,
-  "generatedAt": "2026-12-16T11:18:54.288Z",
+  "version": 1797506166685,
+  "generatedAt": "2026-12-17T11:16:06.685Z",
   "categories": [
     {
       "id": "economia",
       "name": "Economía",
       "icon": "economia.svg",
-      "color": "#059669",
+      "color": "#12B886",
       "order": 1
     },
     {
       "id": "familia",
       "name": "Familia y amigos",
       "icon": "familia.svg",
-      "color": "#dc2626",
+      "color": "#FF7A59",
       "order": 2
     },
     {
       "id": "motivacion",
       "name": "Motivación",
       "icon": "motivacion.svg",
-      "color": "#ea580c",
+      "color": "#FFB020",
       "order": 3
     },
     {
       "id": "estudios",
       "name": "Estudios",
       "icon": "estudios.svg",
-      "color": "#2563eb",
+      "color": "#7C8BFF",
       "order": 4
+    },
+    {
+      "id": "vida-digital",
+      "name": "Vida digital",
+      "icon": "vida-digital.svg",
+      "color": "#F472B6",
+      "order": 5
     }
   ],
   "cards": [
@@ -43,7 +50,7 @@
       "width": 1080,
       "height": 1080,
       "order": 1,
-      "createdAt": "2026-12-16T11:18:54.249Z"
+      "createdAt": "2026-12-17T11:16:06.652Z"
     },
     {
       "id": "economia-002",
@@ -56,7 +63,7 @@
       "width": 1080,
       "height": 1080,
       "order": 2,
-      "createdAt": "2026-12-16T11:18:54.251Z"
+      "createdAt": "2026-12-17T11:16:06.653Z"
     },
     {
       "id": "economia-003",
@@ -69,7 +76,7 @@
       "width": 1080,
       "height": 1080,
       "order": 3,
-      "createdAt": "2026-12-16T11:18:54.253Z"
+      "createdAt": "2026-12-17T11:16:06.654Z"
     },
     {
       "id": "economia-004",
@@ -82,7 +89,7 @@
       "width": 1080,
       "height": 1080,
       "order": 4,
-      "createdAt": "2026-12-16T11:18:54.254Z"
+      "createdAt": "2026-12-17T11:16:06.655Z"
     },
     {
       "id": "economia-005",
@@ -95,7 +102,7 @@
       "width": 1080,
       "height": 1080,
       "order": 5,
-      "createdAt": "2026-12-16T11:18:54.255Z"
+      "createdAt": "2026-12-17T11:16:06.656Z"
     },
     {
       "id": "economia-006",
@@ -108,7 +115,7 @@
       "width": 1080,
       "height": 1080,
       "order": 6,
-      "createdAt": "2026-12-16T11:18:54.255Z"
+      "createdAt": "2026-12-17T11:16:06.657Z"
     },
     {
       "id": "economia-007",
@@ -121,7 +128,7 @@
       "width": 1080,
       "height": 1080,
       "order": 7,
-      "createdAt": "2026-12-16T11:18:54.256Z"
+      "createdAt": "2026-12-17T11:16:06.658Z"
     },
     {
       "id": "economia-008",
@@ -134,7 +141,7 @@
       "width": 1080,
       "height": 1080,
       "order": 8,
-      "createdAt": "2026-12-16T11:18:54.257Z"
+      "createdAt": "2026-12-17T11:16:06.658Z"
     },
     {
       "id": "economia-009",
@@ -147,7 +154,7 @@
       "width": 1080,
       "height": 1080,
       "order": 9,
-      "createdAt": "2026-12-16T11:18:54.258Z"
+      "createdAt": "2026-12-17T11:16:06.659Z"
     },
     {
       "id": "familia-001",
@@ -160,7 +167,7 @@
       "width": 1080,
       "height": 1080,
       "order": 1,
-      "createdAt": "2026-12-16T11:18:54.270Z"
+      "createdAt": "2026-12-17T11:16:06.669Z"
     },
     {
       "id": "familia-002",
@@ -173,7 +180,7 @@
       "width": 1080,
       "height": 1080,
       "order": 2,
-      "createdAt": "2026-12-16T11:18:54.271Z"
+      "createdAt": "2026-12-17T11:16:06.670Z"
     },
     {
       "id": "familia-003",
@@ -186,7 +193,7 @@
       "width": 1080,
       "height": 1080,
       "order": 3,
-      "createdAt": "2026-12-16T11:18:54.272Z"
+      "createdAt": "2026-12-17T11:16:06.670Z"
     },
     {
       "id": "familia-004",
@@ -199,7 +206,7 @@
       "width": 1080,
       "height": 1080,
       "order": 4,
-      "createdAt": "2026-12-16T11:18:54.273Z"
+      "createdAt": "2026-12-17T11:16:06.671Z"
     },
     {
       "id": "familia-005",
@@ -212,7 +219,7 @@
       "width": 1080,
       "height": 1080,
       "order": 5,
-      "createdAt": "2026-12-16T11:18:54.273Z"
+      "createdAt": "2026-12-17T11:16:06.672Z"
     },
     {
       "id": "familia-006",
@@ -225,7 +232,7 @@
       "width": 1080,
       "height": 1080,
       "order": 6,
-      "createdAt": "2026-12-16T11:18:54.274Z"
+      "createdAt": "2026-12-17T11:16:06.673Z"
     },
     {
       "id": "familia-007",
@@ -238,7 +245,7 @@
       "width": 1080,
       "height": 1080,
       "order": 7,
-      "createdAt": "2026-12-16T11:18:54.275Z"
+      "createdAt": "2026-12-17T11:16:06.674Z"
     },
     {
       "id": "familia-008",
@@ -251,7 +258,7 @@
       "width": 1080,
       "height": 1080,
       "order": 8,
-      "createdAt": "2026-12-16T11:18:54.276Z"
+      "createdAt": "2026-12-17T11:16:06.674Z"
     },
     {
       "id": "familia-009",
@@ -264,7 +271,7 @@
       "width": 1080,
       "height": 1080,
       "order": 9,
-      "createdAt": "2026-12-16T11:18:54.277Z"
+      "createdAt": "2026-12-17T11:16:06.675Z"
     },
     {
       "id": "motivacion-001",
@@ -277,7 +284,7 @@
       "width": 1080,
       "height": 1080,
       "order": 1,
-      "createdAt": "2026-12-16T11:18:54.278Z"
+      "createdAt": "2026-12-17T11:16:06.676Z"
     },
     {
       "id": "motivacion-002",
@@ -290,7 +297,7 @@
       "width": 1080,
       "height": 1080,
       "order": 2,
-      "createdAt": "2026-12-16T11:18:54.278Z"
+      "createdAt": "2026-12-17T11:16:06.677Z"
     },
     {
       "id": "motivacion-003",
@@ -303,7 +310,7 @@
       "width": 1080,
       "height": 1080,
       "order": 3,
-      "createdAt": "2026-12-16T11:18:54.279Z"
+      "createdAt": "2026-12-17T11:16:06.678Z"
     },
     {
       "id": "motivacion-004",
@@ -316,7 +323,7 @@
       "width": 1080,
       "height": 1080,
       "order": 4,
-      "createdAt": "2026-12-16T11:18:54.281Z"
+      "createdAt": "2026-12-17T11:16:06.678Z"
     },
     {
       "id": "motivacion-005",
@@ -329,7 +336,7 @@
       "width": 1080,
       "height": 1080,
       "order": 5,
-      "createdAt": "2026-12-16T11:18:54.282Z"
+      "createdAt": "2026-12-17T11:16:06.679Z"
     },
     {
       "id": "motivacion-006",
@@ -342,7 +349,7 @@
       "width": 1080,
       "height": 1080,
       "order": 6,
-      "createdAt": "2026-12-16T11:18:54.284Z"
+      "createdAt": "2026-12-17T11:16:06.680Z"
     },
     {
       "id": "motivacion-007",
@@ -355,7 +362,7 @@
       "width": 1080,
       "height": 1080,
       "order": 7,
-      "createdAt": "2026-12-16T11:18:54.285Z"
+      "createdAt": "2026-12-17T11:16:06.681Z"
     },
     {
       "id": "motivacion-008",
@@ -368,7 +375,7 @@
       "width": 1080,
       "height": 1080,
       "order": 8,
-      "createdAt": "2026-12-16T11:18:54.286Z"
+      "createdAt": "2026-12-17T11:16:06.682Z"
     },
     {
       "id": "motivacion-009",
@@ -381,7 +388,7 @@
       "width": 1080,
       "height": 1080,
       "order": 9,
-      "createdAt": "2026-12-16T11:18:54.286Z"
+      "createdAt": "2026-12-17T11:16:06.683Z"
     },
     {
       "id": "motivacion-010",
@@ -394,7 +401,7 @@
       "width": 1080,
       "height": 1080,
       "order": 10,
-      "createdAt": "2026-12-16T11:18:54.287Z"
+      "createdAt": "2026-12-17T11:16:06.684Z"
     },
     {
       "id": "motivacion-011",
@@ -407,7 +414,7 @@
       "width": 1080,
       "height": 1080,
       "order": 11,
-      "createdAt": "2026-12-16T11:18:54.288Z"
+      "createdAt": "2026-12-17T11:16:06.685Z"
     },
     {
       "id": "estudios-001",
@@ -420,7 +427,7 @@
       "width": 1080,
       "height": 1080,
       "order": 1,
-      "createdAt": "2026-12-16T11:18:54.259Z"
+      "createdAt": "2026-12-17T11:16:06.660Z"
     },
     {
       "id": "estudios-002",
@@ -433,7 +440,7 @@
       "width": 1080,
       "height": 1080,
       "order": 2,
-      "createdAt": "2026-12-16T11:18:54.260Z"
+      "createdAt": "2026-12-17T11:16:06.661Z"
     },
     {
       "id": "estudios-003",
@@ -446,7 +453,7 @@
       "width": 1080,
       "height": 1080,
       "order": 3,
-      "createdAt": "2026-12-16T11:18:54.261Z"
+      "createdAt": "2026-12-17T11:16:06.662Z"
     },
     {
       "id": "estudios-004",
@@ -459,7 +466,7 @@
       "width": 1080,
       "height": 1080,
       "order": 4,
-      "createdAt": "2026-12-16T11:18:54.262Z"
+      "createdAt": "2026-12-17T11:16:06.663Z"
     },
     {
       "id": "estudios-005",
@@ -472,7 +479,7 @@
       "width": 1080,
       "height": 1080,
       "order": 5,
-      "createdAt": "2026-12-16T11:18:54.263Z"
+      "createdAt": "2026-12-17T11:16:06.664Z"
     },
     {
       "id": "estudios-006",
@@ -485,7 +492,7 @@
       "width": 1080,
       "height": 1080,
       "order": 6,
-      "createdAt": "2026-12-16T11:18:54.265Z"
+      "createdAt": "2026-12-17T11:16:06.665Z"
     },
     {
       "id": "estudios-007",
@@ -498,7 +505,7 @@
       "width": 1080,
       "height": 1080,
       "order": 7,
-      "createdAt": "2026-12-16T11:18:54.266Z"
+      "createdAt": "2026-12-17T11:16:06.665Z"
     },
     {
       "id": "estudios-008",
@@ -511,7 +518,7 @@
       "width": 1080,
       "height": 1080,
       "order": 8,
-      "createdAt": "2026-12-16T11:18:54.268Z"
+      "createdAt": "2026-12-17T11:16:06.667Z"
     },
     {
       "id": "estudios-009",
@@ -524,7 +531,7 @@
       "width": 1080,
       "height": 1080,
       "order": 9,
-      "createdAt": "2026-12-16T11:18:54.269Z"
+      "createdAt": "2026-12-17T11:16:06.668Z"
     }
   ]
 }

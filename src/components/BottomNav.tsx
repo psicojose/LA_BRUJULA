@@ -1,7 +1,6 @@
-import { Home, BookOpen, HelpCircle } from 'lucide-react';
+import { Home, Calendar, HelpCircle } from 'lucide-react';
 
-type View = 'home' | 'feed' | 'dudas';
-type SectionId = 'economia' | 'familia' | 'motivacion' | 'estudios' | 'dudas';
+type View = 'home' | 'feed' | 'dudas' | 'calendario';
 
 interface BottomNavProps {
   currentView: View;
@@ -12,7 +11,7 @@ interface BottomNavProps {
 
 const NAV_ITEMS = [
   { id: 'home' as View, icon: Home, label: 'Inicio' },
-  { id: 'feed' as View, icon: BookOpen, label: 'Feed' },
+  { id: 'calendario' as View, icon: Calendar, label: 'Calendario' },
   { id: 'dudas' as View, icon: HelpCircle, label: 'Dudas' },
 ];
 
@@ -24,7 +23,7 @@ export function BottomNav({ currentView, onNavigate }: BottomNavProps) {
         return (
           <button
             key={item.id}
-            className={'nav-item ' + (isActive ? 'active' : '')}
+            className={`nav-item ${isActive ? 'active' : ''}`}
             onClick={() => onNavigate(item.id)}
             aria-label={item.label}
             aria-current={isActive ? 'page' : undefined}

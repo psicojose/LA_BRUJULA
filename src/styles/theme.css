@@ -1,88 +1,134 @@
 /* ========================================
-   BRÚJULA TEEN - TEMA INSTAGRAM DARK
+   BRÚJULA TEEN - TEMA SEGÚN ESPECIFICACIÓN
    ======================================== */
 
 :root {
-  /* Colores Instagram Dark */
-  --bg-primary: #000000;
-  --bg-secondary: #121212;
-  --bg-tertiary: #1e1e1e;
-  --bg-card: #1a1a1a;
-  --bg-input: #262626;
-  
-  --text-primary: #ffffff;
-  --text-secondary: #cccccc;
-  --text-muted: #8e8e8e;
-  --text-accent: #ff2d55;  /* Instagram Red */
-  --text-accent-hover: #ff476a;
-  
-  --border-color: #2d2d2d;
-  --border-light: #3a3a3a;
-  
-  --accent: #ff2d55;
-  --accent-glow: rgba(255, 45, 85, 0.4);
-  --accent-soft: rgba(255, 45, 85, 0.15);
-  
-  --heart-filled: #ff2d55;
-  --heart-stroke: #ffffff;
-  
-  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.4);
-  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 32px rgba(255, 45, 85, 0.3);
-  
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  /* ========== PALETA DE COLORES SEGÚN ESPECIFICACIÓN ========== */
+  /* Marca y pestaña activa */
+  --color-brand: #7C4DFF;
+  --color-brand-hover: #6B3DFF;
+  --color-brand-soft: rgba(124, 77, 255, 0.15);
+
+  /* Colores de sección */
+  --color-economia: #12B886;
+  --color-economia-soft: rgba(18, 184, 134, 0.15);
+  --color-familia: #FF7A59;
+  --color-familia-soft: rgba(255, 122, 89, 0.15);
+  --color-motivacion: #FFB020;
+  --color-motivacion-soft: rgba(255, 176, 32, 0.15);
+  --color-estudios: #7C8BFF;
+  --color-estudios-soft: rgba(124, 139, 255, 0.15);
+  --color-vida-digital: #F472B6;
+  --color-vida-digital-soft: rgba(244, 114, 182, 0.15);
+
+  /* Estados */
+  --color-heart-filled: #FF3040;
+  --color-heart-stroke: #16161D;
+
+  /* ========== MODO CLARO (DEFAULT) ========== */
+  --bg-primary: #FAFAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F0F0F5;
+  --bg-card: #FFFFFF;
+  --bg-input: #F5F5F5;
+
+  --text-primary: #16161D;
+  --text-secondary: #4A4A4F;
+  --text-muted: #8E8E93;
+  --text-on-brand: #FFFFFF;
+
+  --border-color: #E0E0E5;
+  --border-light: #E8E8ED;
+
+  --shadow-soft: 0 4px 24px rgba(22, 22, 29, 0.08);
+  --shadow-card: 0 2px 16px rgba(22, 22, 29, 0.06);
+  --shadow-glow: 0 0 32px rgba(124, 77, 255, 0.25);
+  --shadow-card-hover: 0 8px 32px rgba(22, 22, 29, 0.12);
+
+  /* ========== TIPOGRAFÍA ========== */
+  --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', monospace;
+
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.8125rem;  /* 13px */
+  --text-base: 1rem;     /* 16px mínimo */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+
+  /* ========== ESPACIADO ========== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ========== BORDES Y RADIOS ========== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;  /* Esquinas redondeadas 20px según spec */
+  --radius-2xl: 24px;
   --radius-full: 9999px;
-  
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-  
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-  --font-mono: 'SF Mono', Monaco, monospace;
-  
+
+  /* ========== TRANSICIONES ========== */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
-  
+  --transition-heart: 300ms cubic-bezier(0.4, 0, 0.2, 1); /* 0.3s para corazón */
+
+  /* ========== SAFE AREAS ========== */
   --safe-top: env(safe-area-inset-top, 0);
   --safe-bottom: env(safe-area-inset-bottom, 0);
   --safe-left: env(safe-area-inset-left, 0);
   --safe-right: env(safe-area-inset-right, 0);
-  
-  --header-h: 72px;
+
+  /* ========== LAYOUT ========== */
+  --header-h: 64px;
   --tab-bar-h: 88px;
   --max-width: 480px;
 }
 
-@media (prefers-color-scheme: light) {
+/* ========== MODO OSCURO ========== */
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg-primary: #fafafa;
-    --bg-secondary: #ffffff;
-    --bg-tertiary: #f5f5f5;
-    --bg-card: #ffffff;
-    --bg-input: #efefef;
-    
-    --text-primary: #000000;
-    --text-secondary: #262626;
-    --text-muted: #8e8e8e;
-    --text-accent: #e1306c;
-    --text-accent-hover: #c13584;
-    
-    --border-color: #dbdbdb;
-    --border-light: #efefef;
-    
-    --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.08);
-    --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.06);
-    --shadow-glow: 0 0 32px rgba(225, 48, 108, 0.25);
+    --bg-primary: #0F0F14;
+    --bg-secondary: #16161D;
+    --bg-tertiary: #1E1E26;
+    --bg-card: #1A1A22;
+    --bg-input: #1E1E26;
+
+    --text-primary: #F5F5F7;
+    --text-secondary: #B0B0B8;
+    --text-muted: #6E6E73;
+    --text-on-brand: #0F0F14;
+
+    --border-color: #2A2A2F;
+    --border-light: #33333A;
+
+    --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.4);
+    --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 32px rgba(124, 77, 255, 0.35);
+    --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
 }
 
+/* ========== BASE ========== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -90,17 +136,17 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 16px; /* Mínimo 16px según spec */
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   background: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.5;
+  line-height: var(--line-height-normal);
   min-height: 100dvh;
   overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
@@ -124,6 +170,67 @@ body {
 }
 
 /* ========================================
+   TIPOGRAFÍA
+   ======================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--text-primary);
+}
+
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+
+p {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--text-secondary);
+}
+
+small {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ========================================
+   UTILIDADES
+   ======================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   FOCUS VISIBLE
+   ======================================== */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
    SCROLLBAR
    ======================================== */
 ::-webkit-scrollbar {
@@ -139,20 +246,4 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
-}
-
-/* ========================================
-   FOCUS VISIBLE
-   ======================================== */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
