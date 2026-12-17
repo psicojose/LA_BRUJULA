@@ -1,4 +1,4 @@
-import { Menu, ChevronLeft, Search, Bookmark, MoreHorizontal } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 
 interface HeaderProps {
   title: string;
@@ -9,7 +9,7 @@ interface HeaderProps {
 
 export function Header({ title, showBack, onBack, sectionColor }: HeaderProps) {
   return (
-    <header className="header" style={{ '--accent': sectionColor || '#ff2d55' } as React.CSSProperties}>
+    <header className="header" style={{ '--accent': sectionColor || '#7C4DFF' } as React.CSSProperties}>
       <div className="header-left">
         {showBack && onBack ? (
           <button 
@@ -20,22 +20,13 @@ export function Header({ title, showBack, onBack, sectionColor }: HeaderProps) {
             <ChevronLeft size={24} />
           </button>
         ) : (
-          <div className="logo-icon" style={{ background: 'linear-gradient(135deg, ' + (sectionColor || '#ff2d55') + ', #c084fc)' } as React.CSSProperties}>
-            <span className="logo-text">B</span>
-          </div>
+          // Sin logo "B" - solo espacio vacío o nada
+          <div className="logo-placeholder" />
         )}
         <h1 className="title">{title}</h1>
       </div>
       <div className="header-right">
-        <button className="icon-btn" aria-label="Buscar">
-          <Search size={22} />
-        </button>
-        <button className="icon-btn" aria-label="Guardados">
-          <Bookmark size={22} />
-        </button>
-        <button className="icon-btn" aria-label="Menú">
-          <MoreHorizontal size={22} />
-        </button>
+        {/* Eliminados: Search, Bookmark, MoreHorizontal */}
       </div>
     </header>
   );

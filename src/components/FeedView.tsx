@@ -39,20 +39,6 @@ interface FeedViewProps {
   onAddComment?: (cardId: string, text: string) => void;
 }
 
-interface CardData {
-  id: string;
-  categoryId: string;
-  title: string;
-  text: string;
-  source?: string;
-  image?: string;
-  thumb?: string;
-  width?: number;
-  height?: number;
-  order?: number;
-  createdAt?: string;
-}
-
 export function FeedView({
   section,
   cards,
@@ -96,19 +82,20 @@ export function FeedView({
       </div>
 
       <div className="feed-list" role="feed" aria-label={'Tarjetas de ' + section.name}>
-        {cards.map((card, index) => (
+        {cards.map((card) => (
           <FeedCard
             key={card.id}
             card={card}
             sectionColor={section.color}
-            isLiked={false}
-            comments={[]}
-            onLike={() => {}}
-            onComment={() => {}}
-            showComments={null}
-            commentText=""
-            setCommentText={() => {}}
-            onAddComment={() => {}}
+            isLiked={likedCards.has(card.id)}
+            likeCount={likedCards.has(card.id) ? 1 : 0}
+            comments={comments[card.id] || []}
+            onLike={onLike}
+            onComment={onComment}
+            showComments={showComments}
+            commentText={commentText}
+            setCommentText={setCommentText}
+            onAddComment={onAddComment}
           />
         ))}
       </div>

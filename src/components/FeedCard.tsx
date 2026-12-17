@@ -23,6 +23,7 @@ interface FeedCardProps {
   card: CardData;
   sectionColor: string;
   isLiked: boolean;
+  likeCount: number;
   comments: Array<{
     id: string;
     text: string;
@@ -61,6 +62,7 @@ export function FeedCard({
   card,
   sectionColor,
   isLiked,
+  likeCount,
   comments,
   onLike,
   onComment,
@@ -73,6 +75,7 @@ export function FeedCard({
   const [showAllComments, setShowAllComments] = useState(false);
   const textRef = useRef<HTMLParagraphElement>(null);
   const [isTruncated, setIsTruncated] = useState(false);
+  const [animatingLike, setAnimatingLike] = useState(false);
 
   useEffect(() => {
     if (textRef.current) {
@@ -94,6 +97,12 @@ export function FeedCard({
                         card.categoryId === 'estudios' ? 'Estudios' : card.categoryId;
   const categoryColor = getCategoryColor(card.categoryId);
   const commentCount = comments.length;
+
+  const handleLike = () => {
+    setAnimatingLike(true);
+    onLike(card.id);
+    setTimeout(() => setAnimatingLike(false), 300);
+  };
 
   return (
     <article className="feed-card" style={{ '--accent': sectionColor } as React.CSSProperties}>
@@ -173,8 +182,8 @@ export function FeedCard({
 
       <div className="card-actions">
         <button 
-          className={'action-btn like-btn ' + (isLiked ? 'liked' : '')}
-          onClick={() => onLike(card.id)}
+          className={'action-btn like-btn ' + (isLiked ? 'liked' : '') + (animatingLike ? ' animating' : '')}
+          onClick={handleLike}
           aria-label={isLiked ? 'Quitar like' : 'Dar like'}
           aria-pressed={isLiked}
         >
@@ -185,7 +194,7 @@ export function FeedCard({
             stroke={isLiked ? '#ff2d55' : '#fff'}
             strokeWidth={isLiked ? 0 : 2}
           />
-          <span className="action-count">{0}</span>
+          <span className="action-count">{likeCount}</span>
         </button>
 
         <button 
